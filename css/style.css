@@ -488,6 +488,17 @@ body {
   color: #e8b36a;
 }
 
+.site-footer a {
+  color: #f5ead6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
 .footer-inner {
   width: min(var(--max-width), calc(100% - 40px));
   margin: 0 auto;
