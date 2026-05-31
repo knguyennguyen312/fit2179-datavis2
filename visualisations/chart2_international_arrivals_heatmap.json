@@ -1,0 +1,103 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "height": 390,
+
+  "data": {
+    "url": "data/international_arrivals_heatmap.csv"
+  },
+
+  "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 1
+  },
+
+  "encoding": {
+    "x": {
+      "field": "month",
+      "type": "ordinal",
+      "title": null,
+      "sort": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+
+    "y": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "sort": "descending"
+    },
+
+    "color": {
+      "field": "arrivals_thousand",
+      "type": "quantitative",
+      "title": "Arrivals (thousand)",
+      "scale": {
+        "range": [
+          "#edf7fb",
+          "#c7e9f1",
+          "#7fcdbb",
+          "#41b6c4",
+          "#1d91c0",
+          "#0c2c84"
+        ]
+      }
+    },
+
+    "tooltip": [
+      {
+        "field": "month",
+        "type": "ordinal",
+        "title": "Month"
+      },
+      {
+        "field": "year",
+        "type": "ordinal",
+        "title": "Year"
+      },
+      {
+        "field": "arrivals",
+        "type": "quantitative",
+        "title": "Visitors",
+        "format": ",.0f"
+      },
+      {
+        "field": "arrivals_thousand",
+        "type": "quantitative",
+        "title": "Visitors (thousand)",
+        "format": ",.1f"
+      }
+    ]
+  },
+
+  "config": {
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "grid": false
+    },
+    "legend": {
+      "titleFontSize": 12,
+      "labelFontSize": 11
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

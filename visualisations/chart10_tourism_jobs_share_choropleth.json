@@ -1,0 +1,100 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 760,
+  "height": 450,
+
+  "data": {
+    "url": "data/australia_states.topojson",
+    "format": {
+      "type": "topojson",
+      "feature": "STE_2021_AUST_GDA2020"
+    }
+  },
+
+  "transform": [
+    {
+      "filter": "datum.properties.STE_NAME21 != 'Other Territories' && datum.properties.STE_NAME21 != 'Outside Australia'"
+    },
+    {
+      "lookup": "properties.STE_NAME21",
+      "from": {
+        "data": {
+          "url": "data/tourism_jobs_share_map_2023_24.csv"
+        },
+        "key": "join_state",
+        "fields": [
+          "state",
+          "state_abbr",
+          "financial_year",
+          "tourism_share_filled_jobs_percent"
+        ]
+      }
+    }
+  ],
+
+  "projection": {
+    "type": "mercator",
+    "center": [134, -28],
+    "scale": 700,
+    "translate": [350, 220]
+  },
+
+  "mark": {
+    "type": "geoshape",
+    "stroke": "white",
+    "strokeWidth": 1.2
+  },
+
+  "encoding": {
+    "color": {
+      "field": "tourism_share_filled_jobs_percent",
+      "type": "quantitative",
+      "title": "Tourism share of jobs (%)",
+      "scale": {
+        "domain": [5, 16],
+        "range": [
+          "#f0f9f0",
+          "#ccebc5",
+          "#a8ddb5",
+          "#7bccc4",
+          "#43a2ca",
+          "#0868ac"
+        ]
+      },
+      "legend": {
+        "orient": "right",
+        "format": ".0f"
+      }
+    },
+
+    "tooltip": [
+      {
+        "field": "state",
+        "type": "nominal",
+        "title": "State / territory"
+      },
+      {
+        "field": "financial_year",
+        "type": "ordinal",
+        "title": "Financial year"
+      },
+      {
+        "field": "tourism_share_filled_jobs_percent",
+        "type": "quantitative",
+        "title": "Tourism share of jobs (%)",
+        "format": ".1f"
+      }
+    ]
+  },
+
+  "config": {
+    "legend": {
+      "titleFontSize": 11,
+      "labelFontSize": 10
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

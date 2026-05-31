@@ -1,0 +1,208 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 760,
+  "height": 320,
+
+  "data": {
+    "url": "data/capital_vs_regional_visitor_nights_2024.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "capital_nights_million": "number",
+        "regional_nights_million": "number",
+        "gap_million": "number",
+        "regional_share_percent": "number",
+        "sort_order": "number"
+      }
+    }
+  },
+
+  "transform": [
+    {
+      "filter": "datum.state_abbr != 'NT'"
+    }
+  ],
+
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "color": "#c9d8e3"
+      },
+
+      "encoding": {
+        "y": {
+          "field": "state_abbr",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "sort_order",
+            "order": "ascending"
+          }
+        },
+
+        "x": {
+          "field": "capital_nights_million",
+          "type": "quantitative",
+          "title": "Domestic overnight visitor nights (millions)",
+          "scale": {
+            "zero": true
+          }
+        },
+
+        "x2": {
+          "field": "regional_nights_million"
+        },
+
+        "tooltip": [
+          {
+            "field": "state",
+            "type": "nominal",
+            "title": "State / territory"
+          },
+          {
+            "field": "capital_label",
+            "type": "nominal",
+            "title": "Capital-city region"
+          },
+          {
+            "field": "capital_nights_million",
+            "type": "quantitative",
+            "title": "Capital visitor nights (m)",
+            "format": ".1f"
+          },
+          {
+            "field": "regional_label",
+            "type": "nominal",
+            "title": "Rest-of-state region"
+          },
+          {
+            "field": "regional_nights_million",
+            "type": "quantitative",
+            "title": "Regional visitor nights (m)",
+            "format": ".1f"
+          },
+          {
+            "field": "regional_share_percent",
+            "type": "quantitative",
+            "title": "Regional share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "fold": [
+            "capital_nights_million",
+            "regional_nights_million"
+          ],
+          "as": [
+            "place_type_raw",
+            "visitor_nights_million"
+          ]
+        },
+        {
+          "calculate": "datum.place_type_raw == 'capital_nights_million' ? 'Capital city' : 'Rest of state'",
+          "as": "place_type"
+        },
+        {
+          "calculate": "datum.place_type_raw == 'capital_nights_million' ? datum.capital_label : datum.regional_label",
+          "as": "place_label"
+        }
+      ],
+
+      "mark": {
+        "type": "circle",
+        "size": 130,
+        "opacity": 0.92,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+
+      "encoding": {
+        "y": {
+          "field": "state_abbr",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "sort_order",
+            "order": "ascending"
+          }
+        },
+
+        "x": {
+          "field": "visitor_nights_million",
+          "type": "quantitative",
+          "title": "Domestic overnight visitor nights (millions)",
+          "scale": {
+            "zero": true
+          }
+        },
+
+        "color": {
+          "field": "place_type",
+          "type": "nominal",
+          "title": "Place type",
+          "scale": {
+            "domain": [
+              "Capital city",
+              "Rest of state"
+            ],
+            "range": [
+              "#e88c2d",
+              "#4f9d69"
+            ]
+          },
+          "legend": {
+            "orient": "right"
+          }
+        },
+
+        "tooltip": [
+          {
+            "field": "state",
+            "type": "nominal",
+            "title": "State / territory"
+          },
+          {
+            "field": "place_label",
+            "type": "nominal",
+            "title": "Region"
+          },
+          {
+            "field": "place_type",
+            "type": "nominal",
+            "title": "Place type"
+          },
+          {
+            "field": "visitor_nights_million",
+            "type": "quantitative",
+            "title": "Visitor nights (m)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+
+  "config": {
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "grid": true,
+      "gridColor": "#eef3f6"
+    },
+    "legend": {
+      "titleFontSize": 11,
+      "labelFontSize": 10
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

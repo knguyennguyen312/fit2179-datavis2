@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tourism in Australia: Where Visitors Go and What They Bring</title>
+
+  <!-- Vega-Lite libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- ===================== HERO ===================== -->
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Australian Tourism Data Visualisation</p>
+
+        <h1>Tourism in Australia: Where Visitors Go and What They Bring</h1>
+
+        <p class="intro">
+          A visual story of Australia’s tourism recovery, showing where visitors come from,
+          where they travel, and why tourism matters differently across the country.
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <article>
+          <span class="stat-number">2024</span>
+          <span class="stat-label">Domestic tourism recovered close to its pre-pandemic peak</span>
+        </article>
+
+        <article>
+          <span class="stat-number">3.4m</span>
+          <span class="stat-label">Short-term visitors intended to stay in New South Wales in 2025</span>
+        </article>
+
+        <article>
+          <span class="stat-number">15.6%</span>
+          <span class="stat-label">Tourism share of filled jobs in Tasmania in 2023–24</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- ===================== SECTION 01 ===================== -->
+    <section class="story-section">
+      <div class="section-heading">
+        <p class="section-kicker">Recovery</p>
+        <h2><span class="section-title-number">01 —</span> Tourism recovered after the shock</h2>
+        <p class="section-subtitle">
+          Domestic and international tourism both recovered after the pandemic period, but they did not follow the same path: domestic trips rebounded strongly, while international arrivals took longer to regain their seasonal rhythm.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>2020</strong>
+          <span>The sharpest break in domestic travel</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>2024</strong>
+          <span>Domestic overnight trips nearly returned to pre-pandemic levels</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Monthly pattern</strong>
+          <span>International arrivals show seasonality again after border reopening</span>
+        </div>
+      </div>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Domestic tourism recovered after the 2020 shock</h3>
+          <p>
+            Domestic overnight trips grew steadily before 2020, fell sharply during the travel restriction
+            period, and then recovered strongly from 2022 onward.
+          </p>
+        </div>
+
+        <div id="chart1" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The sharp fall in 2020 shows the immediate impact of travel restrictions, while the rebound after 2022 suggests domestic tourism recovered faster than international travel.
+        </div>
+      </article>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>International arrivals are seasonal, but COVID broke the pattern</h3>
+          <p>
+            International visitor arrivals usually follow a seasonal rhythm, with stronger activity near
+            the end of each year. The heatmap shows how this pattern collapsed during border restrictions
+            and gradually returned.
+          </p>
+        </div>
+
+        <div id="chart2" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The pale band during the COVID period shows how international arrivals almost disappeared, breaking the usual seasonal pattern visible before and after the border closure period.
+        </div>
+      </article>
+
+      <div class="section-summary">
+        <strong>What this shows</strong>
+        <p>
+          The recovery story is uneven. Domestic travel returned strongly after the 2020 collapse,
+          but international tourism shows a slower rebuilding process because it depended more heavily
+          on border reopening and global travel confidence.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 02 ===================== -->
+    <section class="story-section">
+      <div class="section-heading">
+        <p class="section-kicker">International pattern</p>
+        <h2><span class="section-title-number">02 —</span> International tourism is concentrated</h2>
+        <p class="section-subtitle">
+          A small set of source countries, travel purposes and destination states shape most international visitor flows, making international tourism less evenly distributed than it first appears.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>New Zealand</strong>
+          <span>The largest short-term visitor source market in 2025</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Holiday</strong>
+          <span>The leading reason for short-term international visits</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>NSW</strong>
+          <span>The most common intended state of stay</span>
+        </div>
+      </div>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>A few countries dominate international visitor arrivals</h3>
+          <p>
+            New Zealand, China, the UK and the United States make up a large share of short-term visitors
+            arriving in Australia.
+          </p>
+        </div>
+
+        <div id="chart3" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The largest blocks show that international tourism is not evenly sourced; a small group of countries contributes a large share of arrivals.
+        </div>
+      </article>
+
+      <div class="two-column">
+        <article class="chart-card">
+          <div class="chart-text">
+            <h3>Holidays and family visits dominate international travel</h3>
+            <p>
+              Most short-term visitors come to Australia for holidays or to visit friends and relatives.
+              This normalised chart shows the share of arrivals by reason, not total visitor volume.
+            </p>
+          </div>
+
+          <div id="chart7" class="chart"></div>
+
+          <div class="chart-note">
+            <strong>Reading note:</strong>
+            Holiday travel and visiting friends and relatives dominate the purpose mix, showing that short-term international travel is mainly leisure and personal rather than business-based.
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-text">
+            <h3>International visitors concentrate in eastern states</h3>
+            <p>
+              New South Wales, Victoria and Queensland receive the largest numbers of short-term visitors
+              by intended state of stay.
+            </p>
+          </div>
+
+          <div id="chart11" class="chart"></div>
+
+          <div class="chart-note">
+            <strong>Reading note:</strong>
+            The darker eastern states show that international visitors are concentrated in New South Wales, Victoria and Queensland rather than being evenly distributed across Australia.
+          </div>
+        </article>
+      </div>
+
+      <div class="section-summary">
+        <strong>Main takeaway</strong>
+        <p>
+          International tourism is not evenly spread. The market depends heavily on a few nearby
+          and high-volume source countries, while New South Wales, Victoria and Queensland dominate
+          intended visitor stays.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 03 ===================== -->
+    <section class="story-section">
+      <div class="section-heading">
+        <p class="section-kicker">Domestic geography</p>
+        <h2><span class="section-title-number">03 —</span> Domestic tourism spreads beyond capital cities</h2>
+        <p class="section-subtitle">
+          Domestic tourism is strongly coastal, but many important visitor-night regions sit outside the capital-city core, showing that regional destinations are central to the tourism story.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>Coastal cities</strong>
+          <span>Major domestic tourism hotspots cluster near the coast</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Rest of state</strong>
+          <span>Regional areas often record more visitor nights than capitals</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Beyond capitals</strong>
+          <span>Domestic tourism depends strongly on regional destinations</span>
+        </div>
+      </div>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Tourism hotspots cluster around major coastal cities</h3>
+          <p>
+            The largest tourism regions are strongly coastal. Larger circles show regions with more
+            domestic visitor nights.
+          </p>
+        </div>
+
+        <div id="chart4" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The coastal clustering shows that domestic tourism is strongly shaped by major city gateways and nearby holiday regions, rather than being evenly spread across inland Australia.
+        </div>
+      </article>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Regional tourism is not just a supporting act</h3>
+          <p>
+            Domestic visitor nights are often higher outside capital-city regions, especially in New South
+            Wales, Queensland and Western Australia.
+          </p>
+        </div>
+
+        <div id="chart9" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          In most states, rest-of-state visitor nights exceed capital-city visitor nights, showing that regional tourism is a major part of domestic travel rather than a minor addition.
+        </div>
+      </article>
+
+      <div class="section-summary">
+        <strong>Why this matters</strong>
+        <p>
+          Domestic tourism has a wider geographic footprint than international tourism. Major cities matter,
+          but coastal and regional destinations also carry a large share of overnight visitor activity.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 04 ===================== -->
+    <section class="story-section">
+      <div class="section-heading">
+        <p class="section-kicker">Visitor value</p>
+        <h2><span class="section-title-number">04 —</span> Visitor value differs by region</h2>
+        <p class="section-subtitle">
+          The regions with the most visitors are not always the regions that generate the highest value per trip, so visitor volume and tourism value need to be read together.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>Visitor nights</strong>
+          <span>Longer stays usually connect with higher total spending</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Spend per trip</strong>
+          <span>Average spending changes the ranking of top regions</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Volume ≠ value</strong>
+          <span>More visitors do not always mean higher value per trip</span>
+        </div>
+      </div>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Longer stays usually connect with higher spending</h3>
+          <p>
+            Regions with more visitor nights tend to generate higher regional expenditure, but the
+            relationship is not perfectly even.
+          </p>
+        </div>
+
+        <div id="chart5" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The upward pattern suggests that more visitor nights usually support higher expenditure, but the spread of points shows that some regions turn visits into spending more effectively than others.
+        </div>
+      </article>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>High visitor numbers do not always mean high value per trip</h3>
+          <p>
+            Average expenditure per trip highlights which regions generate more spending from each
+            domestic trip.
+          </p>
+        </div>
+
+        <div id="chart6" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          Ranking regions by average spend per trip changes the story from visitor volume to visitor value, revealing that the busiest regions are not always the highest-value regions.
+        </div>
+      </article>
+
+      <div class="section-summary">
+        <strong>Value insight</strong>
+        <p>
+          Visitor nights help explain total regional spending, but spend per trip reveals a different story.
+          A destination can attract many visitors without necessarily producing the highest average value
+          from each trip.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 05 ===================== -->
+    <section class="story-section">
+      <div class="section-heading">
+        <p class="section-kicker">Economic importance</p>
+        <h2><span class="section-title-number">05 —</span> Tourism supports jobs, especially in smaller economies</h2>
+        <p class="section-subtitle">
+          Tourism’s economic importance is clearest where it makes up a larger share of local employment, especially in smaller state and territory economies.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>Tasmania</strong>
+          <span>Has the highest tourism share of filled jobs</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Northern Territory</strong>
+          <span>Also shows strong tourism-job dependence</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Dependence</strong>
+          <span>Tourism matters most where it supports a larger share of jobs</span>
+        </div>
+      </div>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Tourism share of filled jobs by state and territory</h3>
+          <p>
+            The share of filled jobs supported by tourism varies across Australia, with Tasmania showing the strongest tourism-job dependence in 2023–24.
+          </p>
+        </div>
+
+        <div id="chart10" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          Tasmania stands out because tourism makes up a larger share of filled jobs, showing that tourism dependence is not the same as total visitor volume.
+        </div>
+      </article>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Tasmania and the Northern Territory remain more tourism-job dependent</h3>
+          <p>
+            Selected states and territories show how tourism’s employment share changed across financial years from 2016–17 to
+            2023–24.
+          </p>
+        </div>
+
+        <div id="chart8" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The shared y-axis makes the comparison clearer: Tasmania remains highest across the period, while the Northern Territory also stays above Queensland and the Australian Capital Territory.
+        </div>
+      </article>
+
+      <div class="section-summary">
+        <strong>Economic meaning</strong>
+        <p>
+          Tourism dependence is not the same as tourism volume. Larger states may receive more visitors,
+          but smaller economies such as Tasmania and the Northern Territory show tourism’s employment
+          role more clearly.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 06 ===================== -->
+    <section class="story-section">
+      <div class="section-heading">
+        <p class="section-kicker">Explore your state</p>
+        <h2><span class="section-title-number">06 —</span> Compare tourism profiles across Australia</h2>
+        <p class="section-subtitle">
+          Select a state or territory to compare visitor volume, international arrivals, tourism-job dependence and regional visitor-night share.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>New South Wales</strong>
+          <span>Highest domestic visitor nights and international arrivals</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Tasmania</strong>
+          <span>Highest tourism share of filled jobs</span>
+        </div>
+
+        <div class="insight-box">
+          <strong>Queensland</strong>
+          <span>Highest regional share of domestic visitor nights</span>
+        </div>
+      </div>
+
+      <article class="chart-card large">
+        <div class="chart-text">
+          <h3>Explore your state’s tourism profile</h3>
+          <p>
+            Use the dropdown to highlight one state or territory. Each indicator uses its own scale,
+            so the chart compares rankings and profiles rather than forcing visitor numbers and
+            percentages onto one misleading shared axis.
+          </p>
+        </div>
+
+        <div id="chart12" class="chart"></div>
+
+        <div class="chart-note">
+          <strong>Reading note:</strong>
+          The selected state may rank high on visitor volume but lower on job dependence, reinforcing the main argument that tourism scale and tourism importance are not the same thing.
+        </div>
+      </article>
+
+      <div class="section-summary">
+        <strong>How to read this</strong>
+        <p>
+          A state can rank highly for visitor volume but lower for tourism-job dependence, or the other way around.
+          This reinforces the main story: tourism importance is not only about how many visitors arrive.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL TAKEAWAY ===================== -->
+    <section class="takeaway">
+      <p class="eyebrow">Final takeaway</p>
+
+      <h2>Australia’s tourism recovery is strong, but uneven</h2>
+
+      <p>
+        Domestic tourism has recovered strongly, international visitors are returning, and tourism activity
+        is concentrated in specific source markets, destination states and coastal regions. But the places
+        with the most visitors are not always the places where tourism matters most economically.
+      </p>
+    </section>
+
+    <!-- ===================== DATA SOURCES / AUTHOR NOTE ===================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          <strong>Data sources:</strong>
+          Tourism Research Australia, National Visitor Survey, year ending December 2024;
+          Tourism Research Australia, National Visitor Survey accommodation and capital city/rest-of-state tables, year ending December 2024;
+          Tourism Research Australia, State Tourism Satellite Account, 2023–24;
+          Australian Bureau of Statistics, Overseas Arrivals and Departures, 2025;
+          ABS Overseas Arrivals and Departures tables for source countries, journey reason and intended state of stay;
+          ABS ASGS Edition 3, States and Territories 2021 boundary data.
+          Derived indicators include spend per trip, tourism share of filled jobs, domestic visitor nights, international arrivals and regional share of domestic visitor nights.
+        </p>
+
+        <p>
+          <strong>Author:</strong> Khoi Nguyen Nguyen ·
+          <strong>Student ID:</strong> 35477121 ·
+          <strong>Project:</strong> FIT2179 Data Visualisation 2 ·
+          <strong>Date:</strong> 31/5/2026 ·
+          <strong>AI acknowledgement:</strong> ChatGPT was used for grammar checking and code assistance.
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ===================== VEGA-LITE EMBEDS ===================== -->
+  <script>
+    const embedOptions = { actions: false };
+
+    vegaEmbed("#chart1", "visualisations/chart1_domestic_trips_trend.json", embedOptions);
+    vegaEmbed("#chart2", "visualisations/chart2_international_arrivals_heatmap.json", embedOptions);
+    vegaEmbed("#chart3", "visualisations/chart3_top_source_countries_treemap_2025.json", embedOptions);
+    vegaEmbed("#chart4", "visualisations/chart4_top_regions_nights_2024.json", embedOptions);
+    vegaEmbed("#chart5", "visualisations/chart5_nights_vs_spend_regions_2024.json", embedOptions);
+    vegaEmbed("#chart6", "visualisations/chart6_avg_spend_per_trip_regions_2024.json", embedOptions);
+    vegaEmbed("#chart7", "visualisations/chart7_arrivals_by_reason_2014_2025.json", embedOptions);
+    vegaEmbed("#chart8", "visualisations/chart8_tourism_jobs_share_small_multiples.json", embedOptions);
+    vegaEmbed("#chart9", "visualisations/chart9_capital_vs_regional_dumbbell.json", embedOptions);
+    vegaEmbed("#chart10", "visualisations/chart10_tourism_jobs_share_choropleth.json", embedOptions);
+    vegaEmbed("#chart11", "visualisations/chart11_international_visitors_state_map.json", embedOptions);
+    vegaEmbed("#chart12", "visualisations/chart12_state_profile.json", embedOptions);
+  </script>
+</body>
+</html>

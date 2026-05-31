@@ -1,0 +1,102 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 760,
+  "height": 470,
+
+  "data": {
+    "url": "data/top_tourism_regions_nights_2024.csv"
+  },
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 3
+  },
+
+  "encoding": {
+    "y": {
+      "field": "region",
+      "type": "nominal",
+      "title": null,
+      "sort": "-x"
+    },
+
+    "x": {
+      "field": "avg_expenditure_per_trip_2024",
+      "type": "quantitative",
+      "title": "Average expenditure per trip ($)",
+      "scale": {
+        "zero": true
+      }
+    },
+
+    "color": {
+      "field": "state",
+      "type": "nominal",
+      "title": "State / territory",
+      "scale": {
+        "domain": [
+          "New South Wales",
+          "Victoria",
+          "Queensland",
+          "Western Australia",
+          "South Australia"
+        ],
+        "range": [
+          "#1f6f8b",
+          "#7b61a8",
+          "#e88c2d",
+          "#4f9d69",
+          "#d45d4c"
+        ]
+      }
+    },
+
+    "tooltip": [
+      {
+        "field": "region",
+        "type": "nominal",
+        "title": "Tourism region"
+      },
+      {
+        "field": "state",
+        "type": "nominal",
+        "title": "State / territory"
+      },
+      {
+        "field": "avg_expenditure_per_trip_2024",
+        "type": "quantitative",
+        "title": "Average spend per trip ($)",
+        "format": ",.0f"
+      },
+      {
+        "field": "visitor_nights_2024_million",
+        "type": "quantitative",
+        "title": "Visitor nights (millions)",
+        "format": ".1f"
+      },
+      {
+        "field": "regional_expenditure_2024_m",
+        "type": "quantitative",
+        "title": "Regional expenditure ($m)",
+        "format": ",.0f"
+      }
+    ]
+  },
+
+  "config": {
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "grid": false
+    },
+    "legend": {
+      "orient": "bottom",
+      "titleFontSize": 12,
+      "labelFontSize": 11
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

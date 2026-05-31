@@ -1,0 +1,33 @@
+state,state_abbr,metric,value,unit,metric_order
+New South Wales,NSW,Domestic visitor nights,114.6,million nights,1
+New South Wales,NSW,International visitor arrivals,3364.6,thousand visitors,2
+New South Wales,NSW,Tourism share of filled jobs,6.6,percent,3
+New South Wales,NSW,Regional share of domestic visitor nights,72.4,percent,4
+Victoria,Vic,Domestic visitor nights,80.8,million nights,1
+Victoria,Vic,International visitor arrivals,2277.7,thousand visitors,2
+Victoria,Vic,Tourism share of filled jobs,7.1,percent,3
+Victoria,Vic,Regional share of domestic visitor nights,64.0,percent,4
+Queensland,Qld,Domestic visitor nights,99.3,million nights,1
+Queensland,Qld,International visitor arrivals,1843.1,thousand visitors,2
+Queensland,Qld,Tourism share of filled jobs,8.8,percent,3
+Queensland,Qld,Regional share of domestic visitor nights,74.2,percent,4
+South Australia,SA,Domestic visitor nights,25.9,million nights,1
+South Australia,SA,International visitor arrivals,264.5,thousand visitors,2
+South Australia,SA,Tourism share of filled jobs,7.0,percent,3
+South Australia,SA,Regional share of domestic visitor nights,55.3,percent,4
+Western Australia,WA,Domestic visitor nights,49.5,million nights,1
+Western Australia,WA,International visitor arrivals,939.5,thousand visitors,2
+Western Australia,WA,Tourism share of filled jobs,7.2,percent,3
+Western Australia,WA,Regional share of domestic visitor nights,69.5,percent,4
+Tasmania,Tas,Domestic visitor nights,12.4,million nights,1
+Tasmania,Tas,International visitor arrivals,87.7,thousand visitors,2
+Tasmania,Tas,Tourism share of filled jobs,15.6,percent,3
+Tasmania,Tas,Regional share of domestic visitor nights,54.0,percent,4
+Northern Territory,Northern Territory,Domestic visitor nights,7.4,million nights,1
+Northern Territory,Northern Territory,International visitor arrivals,60.9,thousand visitors,2
+Northern Territory,Northern Territory,Tourism share of filled jobs,10.9,percent,3
+Northern Territory,Northern Territory,Regional share of domestic visitor nights,50.0,percent,4
+Australian Capital Territory,ACT,Domestic visitor nights,7.5,million nights,1
+Australian Capital Territory,ACT,International visitor arrivals,98.5,thousand visitors,2
+Australian Capital Territory,ACT,Tourism share of filled jobs,7.9,percent,3
+Australian Capital Territory,ACT,Regional share of domestic visitor nights,0.0,percent,4

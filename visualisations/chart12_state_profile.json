@@ -1,0 +1,426 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "data": {
+    "url": "data/state_profile_tourism.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "value": "number",
+        "metric_order": "number"
+      }
+    }
+  },
+
+  "params": [
+    {
+      "name": "state_select",
+      "value": "All states and territories",
+      "bind": {
+        "input": "select",
+        "name": "Choose a state or territory: ",
+        "options": [
+          "All states and territories",
+          "New South Wales",
+          "Victoria",
+          "Queensland",
+          "South Australia",
+          "Western Australia",
+          "Tasmania",
+          "Northern Territory",
+          "Australian Capital Territory"
+        ]
+      }
+    }
+  ],
+
+  "vconcat": [
+    {
+      "hconcat": [
+        {
+          "width": 330,
+          "height": 145,
+
+          "transform": [
+            {
+              "filter": "datum.metric == 'Domestic visitor nights'"
+            }
+          ],
+
+          "title": {
+            "text": "Domestic visitor nights",
+            "anchor": "start",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "color": "#082b49"
+          },
+
+          "mark": {
+            "type": "bar",
+            "cornerRadiusEnd": 3
+          },
+
+          "encoding": {
+            "y": {
+              "field": "state_abbr",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "value",
+                "order": "descending"
+              },
+              "axis": {
+                "labelFontSize": 11
+              }
+            },
+
+            "x": {
+              "field": "value",
+              "type": "quantitative",
+              "title": "Million nights",
+              "axis": {
+                "labelFontSize": 10,
+                "titleFontSize": 11,
+                "titlePadding": 8,
+                "grid": true,
+                "gridColor": "#edf1f4"
+              }
+            },
+
+            "color": {
+              "condition": {
+                "test": "state_select !== 'All states and territories' && datum.state == state_select",
+                "value": "#e88c2d"
+              },
+              "value": "#c8d6df"
+            },
+
+            "opacity": {
+              "condition": {
+                "test": "state_select == 'All states and territories' || datum.state == state_select",
+                "value": 1
+              },
+              "value": 0.45
+            },
+
+            "tooltip": [
+              {
+                "field": "state",
+                "type": "nominal",
+                "title": "State / territory"
+              },
+              {
+                "field": "metric",
+                "type": "nominal",
+                "title": "Indicator"
+              },
+              {
+                "field": "value",
+                "type": "quantitative",
+                "title": "Value",
+                "format": ",.1f"
+              },
+              {
+                "field": "unit",
+                "type": "nominal",
+                "title": "Unit"
+              }
+            ]
+          }
+        },
+
+        {
+          "width": 330,
+          "height": 145,
+
+          "transform": [
+            {
+              "filter": "datum.metric == 'International visitor arrivals'"
+            }
+          ],
+
+          "title": {
+            "text": "International visitor arrivals",
+            "anchor": "start",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "color": "#082b49"
+          },
+
+          "mark": {
+            "type": "bar",
+            "cornerRadiusEnd": 3
+          },
+
+          "encoding": {
+            "y": {
+              "field": "state_abbr",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "value",
+                "order": "descending"
+              },
+              "axis": {
+                "labelFontSize": 11
+              }
+            },
+
+            "x": {
+              "field": "value",
+              "type": "quantitative",
+              "title": "Thousand visitors",
+              "axis": {
+                "labelFontSize": 10,
+                "titleFontSize": 11,
+                "titlePadding": 8,
+                "grid": true,
+                "gridColor": "#edf1f4"
+              }
+            },
+
+            "color": {
+              "condition": {
+                "test": "state_select !== 'All states and territories' && datum.state == state_select",
+                "value": "#e88c2d"
+              },
+              "value": "#c8d6df"
+            },
+
+            "opacity": {
+              "condition": {
+                "test": "state_select == 'All states and territories' || datum.state == state_select",
+                "value": 1
+              },
+              "value": 0.45
+            },
+
+            "tooltip": [
+              {
+                "field": "state",
+                "type": "nominal",
+                "title": "State / territory"
+              },
+              {
+                "field": "metric",
+                "type": "nominal",
+                "title": "Indicator"
+              },
+              {
+                "field": "value",
+                "type": "quantitative",
+                "title": "Value",
+                "format": ",.1f"
+              },
+              {
+                "field": "unit",
+                "type": "nominal",
+                "title": "Unit"
+              }
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "hconcat": [
+        {
+          "width": 330,
+          "height": 145,
+
+          "transform": [
+            {
+              "filter": "datum.metric == 'Tourism share of filled jobs'"
+            }
+          ],
+
+          "title": {
+            "text": "Tourism share of filled jobs",
+            "anchor": "start",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "color": "#082b49"
+          },
+
+          "mark": {
+            "type": "bar",
+            "cornerRadiusEnd": 3
+          },
+
+          "encoding": {
+            "y": {
+              "field": "state_abbr",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "value",
+                "order": "descending"
+              },
+              "axis": {
+                "labelFontSize": 11
+              }
+            },
+
+            "x": {
+              "field": "value",
+              "type": "quantitative",
+              "title": "Percent of filled jobs",
+              "axis": {
+                "labelFontSize": 10,
+                "titleFontSize": 11,
+                "titlePadding": 8,
+                "grid": true,
+                "gridColor": "#edf1f4"
+              }
+            },
+
+            "color": {
+              "condition": {
+                "test": "state_select !== 'All states and territories' && datum.state == state_select",
+                "value": "#e88c2d"
+              },
+              "value": "#c8d6df"
+            },
+
+            "opacity": {
+              "condition": {
+                "test": "state_select == 'All states and territories' || datum.state == state_select",
+                "value": 1
+              },
+              "value": 0.45
+            },
+
+            "tooltip": [
+              {
+                "field": "state",
+                "type": "nominal",
+                "title": "State / territory"
+              },
+              {
+                "field": "metric",
+                "type": "nominal",
+                "title": "Indicator"
+              },
+              {
+                "field": "value",
+                "type": "quantitative",
+                "title": "Value",
+                "format": ",.1f"
+              },
+              {
+                "field": "unit",
+                "type": "nominal",
+                "title": "Unit"
+              }
+            ]
+          }
+        },
+
+        {
+          "width": 330,
+          "height": 145,
+
+          "transform": [
+            {
+              "filter": "datum.metric == 'Regional share of domestic visitor nights'"
+            }
+          ],
+
+          "title": {
+            "text": "Regional share of domestic visitor nights",
+            "anchor": "start",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "color": "#082b49"
+          },
+
+          "mark": {
+            "type": "bar",
+            "cornerRadiusEnd": 3
+          },
+
+          "encoding": {
+            "y": {
+              "field": "state_abbr",
+              "type": "nominal",
+              "title": null,
+              "sort": {
+                "field": "value",
+                "order": "descending"
+              },
+              "axis": {
+                "labelFontSize": 11
+              }
+            },
+
+            "x": {
+              "field": "value",
+              "type": "quantitative",
+              "title": "Percent of domestic visitor nights",
+              "axis": {
+                "labelFontSize": 10,
+                "titleFontSize": 11,
+                "titlePadding": 8,
+                "grid": true,
+                "gridColor": "#edf1f4"
+              }
+            },
+
+            "color": {
+              "condition": {
+                "test": "state_select !== 'All states and territories' && datum.state == state_select",
+                "value": "#e88c2d"
+              },
+              "value": "#c8d6df"
+            },
+
+            "opacity": {
+              "condition": {
+                "test": "state_select == 'All states and territories' || datum.state == state_select",
+                "value": 1
+              },
+              "value": 0.45
+            },
+
+            "tooltip": [
+              {
+                "field": "state",
+                "type": "nominal",
+                "title": "State / territory"
+              },
+              {
+                "field": "metric",
+                "type": "nominal",
+                "title": "Indicator"
+              },
+              {
+                "field": "value",
+                "type": "quantitative",
+                "title": "Value",
+                "format": ",.1f"
+              },
+              {
+                "field": "unit",
+                "type": "nominal",
+                "title": "Unit"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+
+  "spacing": 26,
+
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "titleFontSize": 12,
+      "labelFontSize": 11
+    }
+  }
+}

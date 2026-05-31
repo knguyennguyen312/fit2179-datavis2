@@ -1,0 +1,8 @@
+state,state_abbr,capital_label,regional_label,capital_nights_000,regional_nights_000,capital_nights_million,regional_nights_million,gap_million,regional_share_percent,sort_order
+New South Wales,NSW,Sydney,Other NSW,31664.899,82893.456,31.665,82.893,51.229,72.4,1
+Victoria,Vic,Melbourne,Other VIC,29051.284,51744.072,29.051,51.744,22.693,64.0,2
+Queensland,Qld,Brisbane,Other QLD,25602.912,73656.886,25.603,73.657,48.054,74.2,3
+South Australia,SA,Adelaide,Other SA,11584.847,14345.677,11.585,14.346,2.761,55.3,4
+Western Australia,WA,Experience Perth,Other WA,15116.167,34416.815,15.116,34.417,19.301,69.5,5
+Tasmania,Tas,Hobart and the South,Other TAS,5709.765,6693.258,5.71,6.693,0.983,54.0,6
+Northern Territory,NT,Darwin,Other NT,3694.822,3689.533,3.695,3.69,0.005,50.0,7

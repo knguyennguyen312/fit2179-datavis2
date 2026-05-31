@@ -1,0 +1,192 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 760,
+  "height": 380,
+
+  "data": {
+    "url": "data/tourism_jobs_share_by_state_2016_2024.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "tourism_share_filled_jobs_percent": "number",
+        "year_order": "number"
+      }
+    }
+  },
+
+  "transform": [
+    {
+      "filter": "datum.state_abbr == 'Tas' || datum.state_abbr == 'NT' || datum.state_abbr == 'Qld' || datum.state_abbr == 'ACT'"
+    },
+    {
+      "calculate": "datum.state_abbr == 'Tas' ? 'Tasmania' : datum.state_abbr == 'NT' ? 'Northern Territory' : datum.state_abbr == 'Qld' ? 'Queensland' : datum.state_abbr == 'ACT' ? 'Australian Capital Territory' : datum.state_abbr",
+      "as": "state_label"
+    }
+  ],
+
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "point": {
+          "filled": true,
+          "size": 45
+        },
+        "strokeWidth": 3
+      },
+
+      "encoding": {
+        "x": {
+          "field": "financial_year",
+          "type": "ordinal",
+          "title": "Financial year",
+          "sort": {
+            "field": "year_order",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelAngle": -35,
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "labelOverlap": false
+          }
+        },
+
+        "y": {
+          "field": "tourism_share_filled_jobs_percent",
+          "type": "quantitative",
+          "title": "Tourism share of filled jobs (%)",
+          "scale": {
+            "domain": [4, 17]
+          },
+          "axis": {
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "grid": true,
+            "gridColor": "#edf1f4",
+            "tickCount": 6
+          }
+        },
+
+        "color": {
+          "field": "state_label",
+          "type": "nominal",
+          "title": "State / territory",
+          "scale": {
+            "domain": [
+              "Tasmania",
+              "Northern Territory",
+              "Queensland",
+              "Australian Capital Territory"
+            ],
+            "range": [
+              "#2f7d4f",
+              "#1f6f8b",
+              "#e88c2d",
+              "#7b61a8"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "titleFontSize": 11,
+            "labelFontSize": 10,
+            "columns": 2
+          }
+        },
+
+        "tooltip": [
+          {
+            "field": "state_label",
+            "type": "nominal",
+            "title": "State / territory"
+          },
+          {
+            "field": "financial_year",
+            "type": "ordinal",
+            "title": "Financial year"
+          },
+          {
+            "field": "tourism_share_filled_jobs_percent",
+            "type": "quantitative",
+            "title": "Tourism share of filled jobs (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "filter": "datum.financial_year == '2023-24'"
+        }
+      ],
+
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 9,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+
+      "encoding": {
+        "x": {
+          "field": "financial_year",
+          "type": "ordinal",
+          "sort": {
+            "field": "year_order",
+            "order": "ascending"
+          }
+        },
+
+        "y": {
+          "field": "tourism_share_filled_jobs_percent",
+          "type": "quantitative",
+          "scale": {
+            "domain": [4, 17]
+          }
+        },
+
+        "text": {
+          "field": "tourism_share_filled_jobs_percent",
+          "type": "quantitative",
+          "format": ".1f"
+        },
+
+        "color": {
+          "field": "state_label",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Tasmania",
+              "Northern Territory",
+              "Queensland",
+              "Australian Capital Territory"
+            ],
+            "range": [
+              "#2f7d4f",
+              "#1f6f8b",
+              "#e88c2d",
+              "#7b61a8"
+            ]
+          },
+          "legend": null
+        }
+      }
+    }
+  ],
+
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "domainColor": "#c8d6df",
+      "tickColor": "#c8d6df"
+    }
+  }
+}

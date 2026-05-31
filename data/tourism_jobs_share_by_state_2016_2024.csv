@@ -1,0 +1,65 @@
+financial_year,year_order,state,state_abbr,tourism_share_filled_jobs_percent
+2016-17,1,New South Wales,NSW,5.94
+2016-17,1,Victoria,Vic,6.67
+2016-17,1,Queensland,Qld,7.43
+2016-17,1,South Australia,SA,6.36
+2016-17,1,Western Australia,WA,7.02
+2016-17,1,Tasmania,Tas,14.1
+2016-17,1,Northern Territory,NT,12.14
+2016-17,1,ACT,ACT,7.12
+2017-18,2,New South Wales,NSW,6.47
+2017-18,2,Victoria,Vic,6.97
+2017-18,2,Queensland,Qld,7.97
+2017-18,2,South Australia,SA,6.59
+2017-18,2,Western Australia,WA,6.2
+2017-18,2,Tasmania,Tas,13.86
+2017-18,2,Northern Territory,NT,10.82
+2017-18,2,ACT,ACT,7.71
+2018-19,3,New South Wales,NSW,6.66
+2018-19,3,Victoria,Vic,7.41
+2018-19,3,Queensland,Qld,8.21
+2018-19,3,South Australia,SA,6.98
+2018-19,3,Western Australia,WA,6.98
+2018-19,3,Tasmania,Tas,15.38
+2018-19,3,Northern Territory,NT,11.57
+2018-19,3,ACT,ACT,7.63
+2019-20,4,New South Wales,NSW,5.62
+2019-20,4,Victoria,Vic,6.12
+2019-20,4,Queensland,Qld,6.97
+2019-20,4,South Australia,SA,6.24
+2019-20,4,Western Australia,WA,6.23
+2019-20,4,Tasmania,Tas,12.62
+2019-20,4,Northern Territory,NT,9.03
+2019-20,4,ACT,ACT,5.79
+2020-21,5,New South Wales,NSW,4.0
+2020-21,5,Victoria,Vic,3.03
+2020-21,5,Queensland,Qld,5.58
+2020-21,5,South Australia,SA,5.58
+2020-21,5,Western Australia,WA,4.97
+2020-21,5,Tasmania,Tas,10.96
+2020-21,5,Northern Territory,NT,7.24
+2020-21,5,ACT,ACT,4.17
+2021-22,6,New South Wales,NSW,3.63
+2021-22,6,Victoria,Vic,4.18
+2021-22,6,Queensland,Qld,6.18
+2021-22,6,South Australia,SA,4.99
+2021-22,6,Western Australia,WA,5.2
+2021-22,6,Tasmania,Tas,11.46
+2021-22,6,Northern Territory,NT,8.49
+2021-22,6,ACT,ACT,4.35
+2022-23,7,New South Wales,NSW,6.22
+2022-23,7,Victoria,Vic,6.68
+2022-23,7,Queensland,Qld,8.8
+2022-23,7,South Australia,SA,7.33
+2022-23,7,Western Australia,WA,7.16
+2022-23,7,Tasmania,Tas,14.04
+2022-23,7,Northern Territory,NT,11.15
+2022-23,7,ACT,ACT,7.8
+2023-24,8,New South Wales,NSW,6.63
+2023-24,8,Victoria,Vic,7.06
+2023-24,8,Queensland,Qld,8.82
+2023-24,8,South Australia,SA,7.0
+2023-24,8,Western Australia,WA,7.22
+2023-24,8,Tasmania,Tas,15.62
+2023-24,8,Northern Territory,NT,10.92
+2023-24,8,ACT,ACT,7.9

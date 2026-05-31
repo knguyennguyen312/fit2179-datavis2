@@ -1,0 +1,136 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "height": 430,
+
+  "data": {
+    "url": "data/arrivals_by_reason_2014_2025.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "reason_order": "number",
+        "visitors": "number",
+        "visitors_million": "number",
+        "share": "number",
+        "share_percent": "number"
+      }
+    }
+  },
+
+  "mark": {
+    "type": "area",
+    "line": true,
+    "opacity": 0.9
+  },
+
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+
+    "y": {
+      "field": "visitors",
+      "type": "quantitative",
+      "title": "Share of visitor arrivals",
+      "stack": "normalize",
+      "axis": {
+        "format": ".0%"
+      }
+    },
+
+    "color": {
+      "field": "reason",
+      "type": "nominal",
+      "title": "Reason for journey",
+      "sort": [
+        "Holiday",
+        "Visiting friends/relatives",
+        "Education",
+        "Business",
+        "Employment",
+        "Convention/conference",
+        "Other & not stated"
+      ],
+      "scale": {
+        "domain": [
+          "Holiday",
+          "Visiting friends/relatives",
+          "Education",
+          "Business",
+          "Employment",
+          "Convention/conference",
+          "Other & not stated"
+        ],
+        "range": [
+          "#e88c2d",
+          "#1f6f8b",
+          "#6f4e9c",
+          "#516a7b",
+          "#4f9d69",
+          "#d45d4c",
+          "#b8b8b8"
+        ]
+      }
+    },
+
+    "order": {
+      "field": "reason_order",
+      "type": "ordinal"
+    },
+
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "ordinal",
+        "title": "Year"
+      },
+      {
+        "field": "reason",
+        "type": "nominal",
+        "title": "Reason"
+      },
+      {
+        "field": "visitors",
+        "type": "quantitative",
+        "title": "Visitors",
+        "format": ",.0f"
+      },
+      {
+        "field": "visitors_million",
+        "type": "quantitative",
+        "title": "Visitors (million)",
+        "format": ".2f"
+      },
+      {
+        "field": "share_percent",
+        "type": "quantitative",
+        "title": "Share of annual arrivals (%)",
+        "format": ".1f"
+      }
+    ]
+  },
+
+  "config": {
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "grid": false
+    },
+    "legend": {
+      "titleFontSize": 11,
+      "labelFontSize": 10,
+      "orient": "bottom",
+      "direction": "horizontal",
+      "columns": 2
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 760,
+  "height": 460,
+
+  "data": {
+    "url": "data/top_tourism_regions_nights_2024.csv"
+  },
+
+  "mark": {
+    "type": "circle",
+    "opacity": 0.75,
+    "stroke": "white",
+    "strokeWidth": 1
+  },
+
+  "encoding": {
+    "x": {
+      "field": "visitor_nights_2024_million",
+      "type": "quantitative",
+      "title": "Visitor nights (millions)",
+      "scale": {
+        "zero": false
+      }
+    },
+
+    "y": {
+      "field": "regional_expenditure_2024_m",
+      "type": "quantitative",
+      "title": "Regional expenditure ($m)",
+      "scale": {
+        "zero": false
+      }
+    },
+
+    "size": {
+      "field": "trips_2024_million",
+      "type": "quantitative",
+      "title": "Trips (millions)",
+      "scale": {
+        "range": [80, 900]
+      }
+    },
+
+    "color": {
+      "field": "state",
+      "type": "nominal",
+      "title": "State / territory",
+      "scale": {
+        "domain": [
+          "New South Wales",
+          "Victoria",
+          "Queensland",
+          "Western Australia",
+          "South Australia"
+        ],
+        "range": [
+          "#1f6f8b",
+          "#7b61a8",
+          "#e88c2d",
+          "#4f9d69",
+          "#d45d4c"
+        ]
+      }
+    },
+
+    "tooltip": [
+      {
+        "field": "region",
+        "type": "nominal",
+        "title": "Tourism region"
+      },
+      {
+        "field": "state",
+        "type": "nominal",
+        "title": "State / territory"
+      },
+      {
+        "field": "visitor_nights_2024_million",
+        "type": "quantitative",
+        "title": "Visitor nights (millions)",
+        "format": ".1f"
+      },
+      {
+        "field": "regional_expenditure_2024_m",
+        "type": "quantitative",
+        "title": "Regional expenditure ($m)",
+        "format": ",.0f"
+      },
+      {
+        "field": "trips_2024_million",
+        "type": "quantitative",
+        "title": "Trips (millions)",
+        "format": ".1f"
+      }
+    ]
+  },
+
+  "config": {
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "grid": true
+    },
+    "legend": {
+      "orient": "bottom",
+      "direction": "horizontal",
+      "columns": 3,
+      "titleFontSize": 11,
+      "labelFontSize": 10
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}
